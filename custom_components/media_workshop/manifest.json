@@ -5,10 +5,10 @@
     "@moffittb"
   ],
   "config_flow": true,
+  "documentation": "https://github.com/moffittb/ha-media-workshop#readme",
   "integration_type": "service",
   "iot_class": "local_polling",
-  "requirements": [],
-  "documentation": "https://github.com/moffittb/ha-media-workshop#readme",
   "issue_tracker": "https://github.com/moffittb/ha-media-workshop/issues",
+  "requirements": [],
   "version": "0.2.0b1"
 }
