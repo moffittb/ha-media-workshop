@@ -46,5 +46,243 @@
       "wrong_client": "Wrong client. Reject this request in Media Workshop and choose Rotate for the correct client.",
       "reconfigure_successful": "Access replaced."
     }
+  },
+  "entity": {
+    "sensor": {
+      "ownership": {
+        "state": {
+          "locked": "Worker running",
+          "stopped": "Stopped",
+          "blocked": "Needs attention"
+        }
+      },
+      "active_phase": {
+        "state": {
+          "extracting": "Inspecting media",
+          "preparing": "Preparing",
+          "downloading": "Downloading",
+          "transfer_finished": "Transfer finished",
+          "post_processing": "Post-processing",
+          "verifying": "Verifying"
+        }
+      },
+      "last_outcome": {
+        "state": {
+          "succeeded": "Completed",
+          "failed": "Failed",
+          "cancelled": "Cancelled",
+          "skipped": "Skipped",
+          "interrupted": "Interrupted"
+        }
+      },
+      "storage": {
+        "state": {
+          "ok": "Healthy",
+          "low": "Low space"
+        }
+      },
+      "dependencies": {
+        "state": {
+          "ok": "Healthy",
+          "advisory": "Advisory",
+          "missing": "Missing dependency"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Authorize additional actions",
+        "description": "Monitoring already works. For extra permissions, copy this public proof directly into Media Workshop → Admin → Manage signed access. Review permissions there. Paste the resulting public response key below. Never accept keys sent by someone else. Replacing access resets your profile choice.\n\n{proof}",
+        "data": {
+          "response_key": "Workshop public response key"
+        }
+      }
+    },
+    "error": {
+      "verification": "Could not verify authorization. Check both keys, connection and clocks. If interrupted, remove signed access and start again."
+    },
+    "abort": {
+      "changed": "The connection changed. Start again."
+    }
+  },
+  "services": {
+    "access": {
+      "name": "Check signed access",
+      "description": "Returns permissions, pause state and revision.",
+      "fields": {
+        "entry_id": {
+          "name": "Installation",
+          "description": "Choose the Media Workshop entry."
+        },
+        "request_id": {
+          "name": "Request ID",
+          "description": "Optional fresh UUID for one intent. Never reuse for a different command."
+        }
+      }
+    },
+    "queue": {
+      "name": "Read queue",
+      "description": "Returns a page of active and pending work without titles.",
+      "fields": {
+        "entry_id": {
+          "name": "Installation",
+          "description": "Choose the Media Workshop entry."
+        },
+        "offset": {
+          "name": "Offset",
+          "description": "Use next_offset from the preceding page."
+        },
+        "revision": {
+          "name": "Snapshot revision",
+          "description": "Use the revision from the first page."
+        },
+        "request_id": {
+          "name": "Request ID",
+          "description": "Optional fresh UUID for one intent. Never reuse for a different command."
+        }
+      }
+    },
+    "profiles": {
+      "name": "List profiles",
+      "description": "Returns active profiles and the per-client selection.",
+      "fields": {
+        "entry_id": {
+          "name": "Installation",
+          "description": "Choose the Media Workshop entry."
+        },
+        "offset": {
+          "name": "Offset",
+          "description": "Use next_offset from the preceding page."
+        },
+        "revision": {
+          "name": "Snapshot revision",
+          "description": "Use the revision from the first page."
+        },
+        "request_id": {
+          "name": "Request ID",
+          "description": "Optional fresh UUID for one intent. Never reuse for a different command."
+        }
+      }
+    },
+    "pause": {
+      "name": "Pause queue",
+      "description": "Pause pending work after the active job.",
+      "fields": {
+        "entry_id": {
+          "name": "Installation",
+          "description": "Choose the Media Workshop entry."
+        },
+        "expected_version": {
+          "name": "Expected revision",
+          "description": "Use the current queue revision for pause, resume or move. For cancellation use the job version."
+        },
+        "request_id": {
+          "name": "Request ID",
+          "description": "Optional fresh UUID for one intent. Never reuse for a different command."
+        }
+      }
+    },
+    "resume": {
+      "name": "Resume queue",
+      "description": "Resume pending work. This can start a worker.",
+      "fields": {
+        "entry_id": {
+          "name": "Installation",
+          "description": "Choose the Media Workshop entry."
+        },
+        "expected_version": {
+          "name": "Expected revision",
+          "description": "Use the current queue revision for pause, resume or move. For cancellation use the job version."
+        },
+        "request_id": {
+          "name": "Request ID",
+          "description": "Optional fresh UUID for one intent. Never reuse for a different command."
+        }
+      }
+    },
+    "cancel": {
+      "name": "Request cancellation",
+      "description": "Cancel one pending or active job. Keep partial files.",
+      "fields": {
+        "entry_id": {
+          "name": "Installation",
+          "description": "Choose the Media Workshop entry."
+        },
+        "job": {
+          "name": "Job ID",
+          "description": "Use the identifier returned by the queue action."
+        },
+        "expected_version": {
+          "name": "Expected revision",
+          "description": "Use the current queue revision for pause, resume or move. For cancellation use the job version."
+        },
+        "request_id": {
+          "name": "Request ID",
+          "description": "Optional fresh UUID for one intent. Never reuse for a different command."
+        }
+      }
+    },
+    "move": {
+      "name": "Move pending job",
+      "description": "Change priority or order within a priority.",
+      "fields": {
+        "entry_id": {
+          "name": "Installation",
+          "description": "Choose the Media Workshop entry."
+        },
+        "job": {
+          "name": "Job ID",
+          "description": "Use the identifier returned by the queue action."
+        },
+        "priority": {
+          "name": "Priority",
+          "description": "Higher numbers run first."
+        },
+        "position": {
+          "name": "Position",
+          "description": "One-based position within the target priority. Omit to append."
+        },
+        "expected_version": {
+          "name": "Expected revision",
+          "description": "Use the current queue revision for pause, resume or move. For cancellation use the job version."
+        },
+        "request_id": {
+          "name": "Request ID",
+          "description": "Optional fresh UUID for one intent. Never reuse for a different command."
+        }
+      }
+    },
+    "select_profile": {
+      "name": "Select profile",
+      "description": "Save a reference for this client only. No job or submission default changes.",
+      "fields": {
+        "entry_id": {
+          "name": "Installation",
+          "description": "Choose the Media Workshop entry."
+        },
+        "profile": {
+          "name": "Profile ID",
+          "description": "Choose an existing active profile."
+        },
+        "version": {
+          "name": "Profile version",
+          "description": "Current version from the profile list."
+        },
+        "revision": {
+          "name": "Snapshot revision",
+          "description": "Use the revision from the first page."
+        },
+        "previous": {
+          "name": "Previous selection",
+          "description": "If selected, use selected.request from the profile list."
+        },
+        "request_id": {
+          "name": "Request ID",
+          "description": "Optional fresh UUID for one intent. Never reuse for a different command."
+        }
+      }
+    }
   }
 }

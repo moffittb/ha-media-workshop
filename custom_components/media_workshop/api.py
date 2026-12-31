@@ -138,8 +138,10 @@ class Observer:
         except (ValueError, TypeError, RecursionError):
             raise Failure("invalid_response") from None
 
-    async def _request(self, pairing):
+    async def _request(self, pairing, signed=None):
         headers = {"Authorization": f"Bearer {self._token}", "Accept-Encoding": "identity"}
+        if signed:
+            headers["X-Workshop-Request"] = signed
         if pairing:
             headers.update({"X-Workshop-Identity": self.identity, "X-Workshop-Scope": "aggregate"})
         try:
@@ -147,8 +149,8 @@ class Observer:
                 cookie_jar=aiohttp.DummyCookieJar(), trust_env=False, auto_decompress=False
             ) as session:
                 async with session.request(
-                    "POST" if pairing else "GET",
-                    self._url + ("pairing" if pairing else "observation"), ssl=self._tls, allow_redirects=False,
+                    "POST" if pairing or signed else "GET",
+                    self._url + ("operations" if signed else "pairing" if pairing else "observation"), ssl=self._tls, allow_redirects=False,
                     headers=headers
                 ) as response:
                     if response.status == 401:
@@ -160,7 +162,7 @@ class Observer:
                     raw = bytearray()
                     async for chunk in response.content.iter_chunked(4096):
                         raw.extend(chunk)
-                        if len(raw) > 4096:
+                        if len(raw) > (8192 if signed else 4096):
                             raise Failure("invalid_response")
                     return raw
         except (aiohttp.ClientSSLError, ssl.SSLError):

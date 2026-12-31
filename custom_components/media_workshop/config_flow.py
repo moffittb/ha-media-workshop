@@ -1,5 +1,10 @@
 """Explicit trust transfer and owner approval for aggregate observation."""
 import json
+import re
+from uuid import uuid4
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+from homeassistant.core import callback
+from .actions import exchange
 import time
 
 import voluptuous as vol
@@ -27,6 +32,11 @@ def invitation(text):
 
 class WorkshopFlow(config_entries.ConfigFlow, domain=DOMAIN):
     VERSION = 1
+
+    @staticmethod
+    @callback
+    def async_get_options_flow(config_entry):
+        return AccessFlow()
 
     async def async_step_user(self, user_input=None):
         return await self._configure(user_input, None)
@@ -89,7 +99,7 @@ class WorkshopFlow(config_entries.ConfigFlow, domain=DOMAIN):
             else:
                 if self._entry:
                     return self.async_update_reload_and_abort(
-                        self._entry, data_updates=data,
+                        self._entry, data=data,
                         reason="reconfigure_successful" if self._rotate else "reauth_successful"
                     )
                 self._abort_if_unique_id_configured()
@@ -99,3 +109,35 @@ class WorkshopFlow(config_entries.ConfigFlow, domain=DOMAIN):
             description_placeholders=dict(identity=data["identity"], client=data["client"],
                                           code=self._code)
         )
+
+
+class AccessFlow(config_entries.OptionsFlow):
+    """Exchange public verification keys only through the trusted owner UIs."""
+
+    async def async_step_init(self, user_input=None):
+        entry = self.config_entry
+        if not hasattr(self, "_key"):
+            self._key = Ed25519PrivateKey.generate()
+            self._binding = entry.data["token"]
+        if self._binding != entry.data["token"] or entry.state.value != "loaded":
+            return self.async_abort(reason="changed")
+        proof = ":".join((entry.unique_id, entry.data["client"],
+                          self._key.public_key().public_bytes_raw().hex()))
+        errors = {}
+        if user_input is not None:
+            pin = user_input["response_key"]
+            if re.fullmatch("[a-f0-9]{64}", pin):
+                data = dict(entry.data, operations=dict(
+                    private=self._key.private_bytes_raw().hex(), response_key=pin))
+                try:
+                    await exchange(entry.runtime_data.client, data, "access", {}, str(uuid4()))
+                except Failure:
+                    pass
+                else:
+                    if self._binding != entry.data["token"]:
+                        return self.async_abort(reason="changed")
+                    self.hass.config_entries.async_update_entry(entry, data=data)
+                    return self.async_create_entry(title="", data={})
+            errors["base"] = "verification"
+        return self.async_show_form(step_id="init", description_placeholders={"proof":proof},
+            data_schema=vol.Schema({vol.Required("response_key"):str}), errors=errors)

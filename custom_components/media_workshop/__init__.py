@@ -1,13 +1,19 @@
-"""Local read-only observation companion."""
+"""Aggregate monitoring and optional signed actions."""
 from homeassistant.const import Platform
 from homeassistant.exceptions import ConfigEntryError
 from homeassistant.helpers import config_validation as cv
 
+from .actions import register
 from .api import DOMAIN, Failure, Observer
 from .coordinator import WorkshopCoordinator
 
 CONFIG_SCHEMA = cv.empty_config_schema(DOMAIN)
 PLATFORMS = (Platform.SENSOR, Platform.BINARY_SENSOR)
+
+
+async def async_setup(hass, config):
+    register(hass)
+    return True
 
 
 async def async_setup_entry(hass, entry):

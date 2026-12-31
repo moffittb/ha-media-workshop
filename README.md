@@ -12,7 +12,7 @@ One device with twelve read-only entities reports availability, worker
 ownership, pending jobs, queue pause, execution phase, progress, speed,
 time remaining, free storage, storage health, dependency health and the
 latest attempt outcome. The companion polls every 15 seconds. Idle or
-unknown measurements can be blank. There are no controls or media titles.
+unknown measurements can be blank. No media titles are exposed. Controls are optional.
 
 ## Before installing
 
@@ -67,3 +67,30 @@ Run the synthetic checks from the repository root with
 `python3 -B -m unittest discover -s tests`. The companion uses libraries
 supplied by Home Assistant. No application code or third-party libraries
 are bundled. See [LICENSE](LICENSE) for companion licensing.
+
+## Release notes • 0.2.0b2
+
+Monitoring remains the default. Existing entries retain their identities.
+New administrator actions need a compatible owner application supporting
+signed operations. Update that application first. Verify monitoring before
+adding the optional Media Workshop Card 0.1.0-beta.1 or granting access.
+
+In Home Assistant choose Configure on the entry. Transfer the full public
+proof to Admin → Integrations → Manage signed access for the same client
+in the trusted local application. Choose only needed grants. Transfer the
+public response key directly back to the same flow. Never use relayed keys.
+Changing a grant replaces the binding and resets the HA profile preference.
+
+Use access for current grants and revision. Queue detail permits queue.
+Separate permissions gate pause and resume, cancel, move and the profiles
+and select_profile actions. Cancellation and movement require queue detail.
+Use the returned job version for cancellation and queue revision for other
+queue writes. Check state after uncertain results. Never retry automatically.
+Profile preference is local to this client. No submission or retry is provided.
+
+HA system automations can delegate these rights. Review all scripts,
+dashboard resources and users. A relay can read job identifiers and
+profile captions or delay delivery. Signatures protect integrity. Traces
+and backups can retain activity. Withdraw signed access in the owner
+application before rollback. Check observation, then restore the earlier
+companion and matching HA backup if required. Never restore revoked grants.

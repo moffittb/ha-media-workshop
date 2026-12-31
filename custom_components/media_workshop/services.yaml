@@ -1,0 +1,177 @@
+access:
+  fields:
+    entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: media_workshop
+    request_id:
+      required: false
+      selector:
+        text: {}
+queue:
+  fields:
+    entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: media_workshop
+    offset:
+      required: false
+      selector:
+        number:
+          min: 0
+          mode: box
+    revision:
+      required: false
+      selector:
+        number:
+          min: 0
+          mode: box
+    request_id:
+      required: false
+      selector:
+        text: {}
+profiles:
+  fields:
+    entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: media_workshop
+    offset:
+      required: false
+      selector:
+        number:
+          min: 0
+          mode: box
+    revision:
+      required: false
+      selector:
+        number:
+          min: 0
+          mode: box
+    request_id:
+      required: false
+      selector:
+        text: {}
+pause:
+  fields:
+    entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: media_workshop
+    expected_version:
+      required: true
+      selector:
+        number:
+          min: 0
+          mode: box
+    request_id:
+      required: false
+      selector:
+        text: {}
+resume:
+  fields:
+    entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: media_workshop
+    expected_version:
+      required: true
+      selector:
+        number:
+          min: 0
+          mode: box
+    request_id:
+      required: false
+      selector:
+        text: {}
+cancel:
+  fields:
+    entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: media_workshop
+    job:
+      required: true
+      selector:
+        text: {}
+    expected_version:
+      required: true
+      selector:
+        number:
+          min: 0
+          mode: box
+    request_id:
+      required: false
+      selector:
+        text: {}
+move:
+  fields:
+    entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: media_workshop
+    job:
+      required: true
+      selector:
+        text: {}
+    priority:
+      required: true
+      selector:
+        number:
+          min: -2
+          max: 2
+          mode: box
+    position:
+      required: false
+      selector:
+        number:
+          min: 1
+          mode: box
+    expected_version:
+      required: true
+      selector:
+        number:
+          min: 0
+          mode: box
+    request_id:
+      required: false
+      selector:
+        text: {}
+select_profile:
+  fields:
+    entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: media_workshop
+    profile:
+      required: true
+      selector:
+        text: {}
+    version:
+      required: true
+      selector:
+        number:
+          min: 1
+          mode: box
+    revision:
+      required: true
+      selector:
+        number:
+          min: 0
+          mode: box
+    previous:
+      required: false
+      selector:
+        text: {}
+    request_id:
+      required: false
+      selector:
+        text: {}
