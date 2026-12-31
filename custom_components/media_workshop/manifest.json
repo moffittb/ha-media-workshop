@@ -1,0 +1,14 @@
+{
+  "domain": "media_workshop",
+  "name": "Media Workshop",
+  "codeowners": [
+    "@moffittb"
+  ],
+  "config_flow": true,
+  "integration_type": "service",
+  "iot_class": "local_polling",
+  "requirements": [],
+  "documentation": "https://github.com/moffittb/ha-media-workshop#readme",
+  "issue_tracker": "https://github.com/moffittb/ha-media-workshop/issues",
+  "version": "0.2.0b1"
+}

@@ -1,0 +1,50 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Pair Media Workshop",
+        "description": "In Media Workshop, open Admin → Integrations. Create and copy a private invitation for this Home Assistant. Paste it here within five minutes. Never accept a forwarded invitation.",
+        "data": {
+          "invitation": "One-use invitation"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Replace observation access",
+        "description": "In Media Workshop, open Admin → Integrations. Create and copy a private invitation for this Home Assistant. Paste it here within five minutes. Never accept a forwarded invitation.",
+        "data": {
+          "invitation": "One-use invitation"
+        }
+      },
+      "approve": {
+        "title": "Confirm observation access",
+        "description": "Check the installation fingerprint in Media Workshop. Approve only this client for aggregate observation, then submit.\n\nInstallation: {identity}\n\nClient: {client}\n\nApproval code: {code}"
+      },
+      "reconfigure": {
+        "title": "Rotate observation access",
+        "description": "Choose Rotate beside this client in Media Workshop and paste the new invitation here. Cancel any other pending request.",
+        "data": {
+          "invitation": "Replacement invitation"
+        }
+      }
+    },
+    "error": {
+      "invalid_port": "Check the observation port in Media Workshop.",
+      "invalid_certificate": "Trust verification failed. Check the clock and confirm the installation locally.",
+      "cannot_connect": "Check that integration access is on and your network allows the selected address and port.",
+      "invalid_auth": "Invalid or spent invitation. Request a fresh one.",
+      "incompatible": "This companion requires observation API v1.",
+      "invalid_response": "The observer returned invalid aggregate data.",
+      "invalid_setup": "Use a complete Media Workshop invitation.",
+      "wrong_identity": "Installation identity differs. Stop and verify it locally.",
+      "pending": "Awaiting approval. If rejected or expired, cancel and start again with a new invitation."
+    },
+    "abort": {
+      "already_configured": "This observer is already configured.",
+      "already_in_progress": "Setup is already in progress.",
+      "reauth_successful": "Observation restored.",
+      "expired": "Setup expired. Request a new invitation.",
+      "wrong_client": "Wrong client. Reject this request in Media Workshop and choose Rotate for the correct client.",
+      "reconfigure_successful": "Access replaced."
+    }
+  }
+}
